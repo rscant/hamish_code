@@ -1,0 +1,15 @@
+#!/bin/sh
+#
+#
+#
+#
+cp dmpo0000000.dat dmpi0000000.dat
+cp dmpo0000010.dat dmpi0000010.dat
+cp dmpo0000020.dat dmpi0000020.dat
+cp dmpo0000030.dat dmpi0000030.dat
+cp dmpo0000040.dat dmpi0000040.dat
+cp dmpo0000050.dat dmpi0000050.dat
+cp dmpo0000060.dat dmpi0000060.dat
+cp dmpo0000070.dat dmpi0000070.dat
+#
+exit

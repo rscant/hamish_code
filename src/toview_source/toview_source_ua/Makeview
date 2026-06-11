@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+FC=${FC:-gfortran}
+FFLAGS=${FFLAGS:-"-O2"}
+EXE="toview"
+SRC=(
+  "toview_common.F90"
+  "toview_read_control.F90"
+  "toview_reader.F90"
+  "toview_connectivity.F90"
+  "toview_writer.F90"
+  "toview_main.F90"
+)
+OBJ=("${SRC[@]/%.F90/.o}")
+if [[ "${1:-}" == "clean" ]]; then
+  rm -f "${OBJ[@]}" *.mod "$EXE"
+  echo "Cleaned."
+  exit 0
+fi
+for f in "${SRC[@]}"; do
+  [[ -f "$f" ]] || { echo "Missing $f"; exit 1; }
+  $FC $FFLAGS -c "$f"
+done
+$FC $FFLAGS -o "$EXE" "${OBJ[@]}"
+#echo "Built ./$EXE"

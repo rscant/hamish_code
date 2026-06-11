@@ -1,0 +1,61 @@
+#!/bin/sh
+#
+# Script to create chemistry data files
+# for DNS codes SENGA2 and HAMISH
+#
+# using CHEMKIN input files with chemistry interpreter ppchkn
+#
+# RS Cant, 10-SEP-2024
+#
+# Runs from directory ppchem
+#
+# Argument required:
+# $1 name of the mechanism
+#
+# Data files required: in CHEMKIN format
+# in subdirectory chkndata
+# mechanism file:       $1.chk
+# thermochemical file:  $1.cth
+#
+# Note that the reference pressure is fixed at 1.0D5 Pa
+# A different reference pressure may be set if required
+# by editing the chemistry and thermo output files
+#
+# Output files created:
+# in subdirectory mechanisms
+# species file:             $1_chkn.spc
+# mechanism file:           $1_chkn.mec
+# in subdirectory output
+# thermochemical data file: $1_chkn.thr
+# chemistry data file:      $1_chkn.chm
+# report file:              $1_chkn.rpt
+#
+# Chemistry data
+cp chkndata/$1.chk chem.chk
+if [ -f chkndata/$1.cth ]; then
+cp chkndata/$1.cth thermo.dat
+fi
+./ppchkn
+cp spec.spc mechanisms/$1_chkn.spc
+cp mech.mec mechanisms/$1_chkn.mec
+cp thrm.thr output/$1_chkn.thr
+cp chem.chm output/$1_chkn.chm
+cp rept.rpt output/$1_chkn.rpt
+#
+# Chemistry data with thermodynamic data refitted
+./pphfit
+cp chhfit.chm output/$1hfit_chkn.chm
+#
+# Cleanup
+rm chem.chk
+if [ -f thermo.dat ]; then
+rm thermo.dat
+fi
+rm spec.spc
+rm mech.mec
+rm thrm.thr
+rm chem.chm
+rm chhfit.chm
+rm rept.rpt
+#
+exit

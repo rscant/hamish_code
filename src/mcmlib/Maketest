@@ -1,0 +1,8 @@
+#!/bin/sh
+#
+#  Makes a tester for the library of the Morton code manipulation routines
+#
+#
+mpifort -O3 -fimplicit-none  -Wall -o mctest mctest.F90 mcmlib.a
+#
+exit

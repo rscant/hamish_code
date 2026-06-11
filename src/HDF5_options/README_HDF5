@@ -1,0 +1,17 @@
+README file for HAMISH v1.4.1 using HDF5 on ARCHER2
+---------------------------------------------------
+Original code author: Stewart Cant, Cambridge University Engineering Department
+
+Getting started with HDF5 on ARCHER2
+------------------------------------
+Copying the files:
+To set up HDF5 for the first time, copy the script CopyinHDF5 from the
+subdirectory HDF5_options into the main directory.  Then copy the rest of the
+HDF5-related files by running the script in the main directory.
+
+Recompiling the HAMISH code for HDF5:
+First compile the module HDF5IO using the script MakeHDF5.  Note that the
+Makefile for HAMISH requires this module to be pre-compiled.  Then compile the
+HAMISH code in the normal way using make.
+
+End of file

@@ -1,0 +1,940 @@
+1c1,4
+< PROGRAM ppduck
+---
+> PROGRAM ppdiff
+> 
+> ! Code converted using TO_F90 by Alan Miller
+> ! Date: 2024-03-17  Time: 12:37:30
+5c8
+< ! PPDUCK
+---
+> ! PPDIFF
+14c17,18
+< ! 30-SEP-2024:  CREATED
+---
+> ! 23-SEP-2012:  CREATED
+> ! 28-JUL-2023:  RSC SIMPLIFIED FILE NAME FORMAT
+19,20d22
+< ! USING ADDITIONAL TRANSPORT DATA FILE
+< ! IN CHEMKIN FORMAT
+43c45
+< WRITE(ncrept,*)'PPDUCK: molecular transport preprocessor'
+---
+> WRITE(ncrept,*)'PPDIFF: molecular transport preprocessor'
+68c70
+< ! PROCESS THE TRANSPORT DATA
+---
+> ! PROCESS THE DIFFUSION DATA
+70,72c72
+< CALL pdtran
+< 
+< ! =============================================================================
+---
+> CALL pddiff
+124c124
+< END PROGRAM ppduck
+---
+> END PROGRAM ppdiff
+19d18
+< ! 30-SEP-2024:  RSC MODIFIED FOR PPDUCK
+23c22
+< ! CHECKS FILES FOR PPDUCK
+---
+> ! CHECKS FILES FOR PPDIFF
+58,63d56
+< INQUIRE(FILE=fntran,EXIST=fltran)
+< IF(fltran)THEN
+<   OPEN(UNIT=nctran,FILE=fntran,STATUS='OLD',FORM='FORMATTED', ERR=1050)
+<   CLOSE(nctran)
+< END IF
+< 
+68c61
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+73c66
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+78c71
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+83c76
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+88,93c81
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+< WRITE(ncrept,*)
+< STOP
+< 1050  WRITE(ncrept,*)'Error opening CHEMKIN transport data file:'
+< WRITE(ncrept,*)fntran
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+18d17
+< ! 30-SEP-2024:  RSC MODIFIED FOR PPDUCK
+22c21
+< ! PREPROCESSES SPECIES DATA FOR PPDUCK
+---
+> ! PREPROCESSES SPECIES DATA FOR PPDIFF
+150c149
+< !   REQUIRED TO AVOID CONFLICT WITH RATE DATA FORMAT"
+---
+> !   REQUIRED TO AVOID CONFLICT WITH RATE DATA FORMAT
+209c208
+< WRITE(ncrept,*)'- exiting from PPDUCK'
+---
+> WRITE(ncrept,*)'- exiting from PPDIFF'
+224,230d222
+< 
+< ! =============================================================================
+< 
+< ! INITIALISE THE SPECIES-DETECTED FLAGS
+< DO ispec = 1, nspec
+<   spcfld(ispec) = .false.
+< END DO
+259c259
+< !     END OF LOOP 1400 1400
+---
+> !     END OF LOOP 1400
+643,650c643,650
+< !C     OPTIONAL REPORT
+< ! WRITE(NCREPT,*)'Omega11:'
+< ! WRITE(NCREPT,'(10X,8F8.3)')(DELR11(IDELTA),IDELTA =1,NDEL11)
+< ! DO IRTEMP = 1, NTRD118.3)')(DELR11(IDELTA),IDELTA =1,NDEL11)
+< !  WRITE(NCREPT,'(F10.4,8F8.4)')TRED11(IRTEMP),ELTA =1,NDEL11)
+< ! +                         (OMEG11(IRTEMP,IDELTA),IDELTA =1,NDEL11)
+< ! ENDDO                     (OMEG11(IRTEMP,IDELTA),IDELTA =1,NDEL11)
+< ! WRITE(NCREPT,*)           (OMEG11(IRTEMP,IDELTA),IDELTA =1,NDEL11)
+---
+> !! OPTIONAL REPORT
+> ! WRITE(ncrept,*)'Omega11:'
+> ! WRITE(ncrept,'(10X,8F8.3)')(delr11(idelta),idelta =1,ndel11)
+> ! DO irtemp = 1, ntrd11
+> !  WRITE(ncrept,'(F10.4,8F8.4)')tred11(irtemp),
+> ! +                         (omeg11(irtemp,idelta),idelta =1,ndel11)
+> ! ENDDO
+> ! WRITE(ncrept,*)
+652,658c652,658
+< ! WRITE(NCREPT,*)'Omega22:'
+< ! WRITE(NCREPT,'(10X,8F8.3)')(DELR22(IDELTA),IDELTA =1,NDEL22)
+< ! DO IRTEMP = 1, NTRD228.3)')(DELR22(IDELTA),IDELTA =1,NDEL22)
+< !  WRITE(NCREPT,'(F10.4,8F8.4)')TRED22(IRTEMP),ELTA =1,NDEL22)
+< ! +                         (OMEG22(IRTEMP,IDELTA),IDELTA =1,NDEL22)
+< ! ENDDO                     (OMEG22(IRTEMP,IDELTA),IDELTA =1,NDEL22)
+< ! WRITE(NCREPT,*)           (OMEG22(IRTEMP,IDELTA),IDELTA =1,NDEL22)
+---
+> ! WRITE(ncrept,*)'Omega22:'
+> ! WRITE(ncrept,'(10X,8F8.3)')(delr22(idelta),idelta =1,ndel22)
+> ! DO irtemp = 1, ntrd22
+> !  WRITE(ncrept,'(F10.4,8F8.4)')tred22(irtemp),
+> ! +                         (omeg22(irtemp,idelta),idelta =1,ndel22)
+> ! ENDDO
+> ! WRITE(ncrept,*)
+660,666c660,666
+< ! WRITE(NCREPT,*)'Astar:'
+< ! WRITE(NCREPT,'(10X,8F8.3)')(DELRAA(IDELTA),IDELTA =1,NDELAA)
+< ! DO IRTEMP = 1, NTRDAA8.3)')(DELRAA(IDELTA),IDELTA =1,NDELAA)
+< !  WRITE(NCREPT,'(F10.4,8F8.4)')TREDAA(IRTEMP),ELTA =1,NDELAA)
+< ! +                         (ASTAR(IRTEMP,IDELTA),IDELTA =1,NDELAA)
+< ! ENDDO                     (ASTAR(IRTEMP,IDELTA),IDELTA =1,NDELAA)
+< ! WRITE(NCREPT,*)           (ASTAR(IRTEMP,IDELTA),IDELTA =1,NDELAA)
+---
+> ! WRITE(ncrept,*)'Astar:'
+> ! WRITE(ncrept,'(10X,8F8.3)')(delraa(idelta),idelta =1,ndelaa)
+> ! DO irtemp = 1, ntrdaa
+> !  WRITE(ncrept,'(F10.4,8F8.4)')tredaa(irtemp),
+> ! +                         (astar(irtemp,idelta),idelta =1,ndelaa)
+> ! ENDDO
+> ! WRITE(ncrept,*)
+668,674c668,674
+< ! WRITE(NCREPT,*)'Bstar:'
+< ! WRITE(NCREPT,'(10X,8F8.3)')(DELRBB(IDELTA),IDELTA =1,NDELBB)
+< ! DO IRTEMP = 1, NTRDBB8.3)')(DELRBB(IDELTA),IDELTA =1,NDELBB)
+< !  WRITE(NCREPT,'(F10.4,8F8.4)')TREDBB(IRTEMP),ELTA =1,NDELBB)
+< ! +                         (BSTAR(IRTEMP,IDELTA),IDELTA =1,NDELBB)
+< ! ENDDO                     (BSTAR(IRTEMP,IDELTA),IDELTA =1,NDELBB)
+< ! WRITE(NCREPT,*)           (BSTAR(IRTEMP,IDELTA),IDELTA =1,NDELBB)
+---
+> ! WRITE(ncrept,*)'Bstar:'
+> ! WRITE(ncrept,'(10X,8F8.3)')(delrbb(idelta),idelta =1,ndelbb)
+> ! DO irtemp = 1, ntrdbb
+> !  WRITE(ncrept,'(F10.4,8F8.4)')tredbb(irtemp),
+> ! +                         (bstar(irtemp,idelta),idelta =1,ndelbb)
+> ! ENDDO
+> ! WRITE(ncrept,*)
+676,682c676,682
+< ! WRITE(NCREPT,*)'Cstar:'
+< ! WRITE(NCREPT,'(10X,8F8.3)')(DELRCC(IDELTA),IDELTA =1,NDELCC)
+< ! DO IRTEMP = 1, NTRDCC8.3)')(DELRCC(IDELTA),IDELTA =1,NDELCC)
+< !  WRITE(NCREPT,'(F10.4,8F8.4)')TREDCC(IRTEMP),ELTA =1,NDELCC)
+< ! +                         (CSTAR(IRTEMP,IDELTA),IDELTA =1,NDELCC)
+< ! ENDDO                     (CSTAR(IRTEMP,IDELTA),IDELTA =1,NDELCC)
+< ! WRITE(NCREPT,*)           (CSTAR(IRTEMP,IDELTA),IDELTA =1,NDELCC)
+---
+> ! WRITE(ncrept,*)'Cstar:'
+> ! WRITE(ncrept,'(10X,8F8.3)')(delrcc(idelta),idelta =1,ndelcc)
+> ! DO irtemp = 1, ntrdcc
+> !  WRITE(ncrept,'(F10.4,8F8.4)')tredcc(irtemp),
+> ! +                         (cstar(irtemp,idelta),idelta =1,ndelcc)
+> ! ENDDO
+> ! WRITE(ncrept,*)
+120c120
+< !   EVALUATE THE NON-REDUCED TEMPERATURE NON-ZERO DIPOLE MOMENT
+---
+> !   EVALUATE THE NON-REDUCED TEMPERATURE
+145c145
+< !   EVALUATE THE NON-REDUCED TEMPERATUREOLE MOMENT
+---
+> !   EVALUATE THE NON-REDUCED TEMPERATURE
+203,219c203,219
+< !C       OPTIONAL OUTPUT FOR PLOTTING
+< !  NCPLOF = 7ONAL OUTPUT FOR PLOTTING
+< !  WRITE(CSPEC,'(I2.2)')ISPECPLOTTING
+< !  FNPLOF = 'visfit'//CSPEC//'.res'NG
+< !  OPEN(UNIT=NCPLOF,FILE=FNPLOF,FORM='FORMATTED')
+< !  DO IR2FIT = 1, NR2FIT=FNPLOF,FORM='FORMATTED')
+< !    WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !  ENDDOTE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !  WRITE(NCPLOF,*)'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !  DO IR2FIT = 1, NR2FITE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    FORNOW = ACOEFS(NCOVIS)4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    DO ICOEFF = NCOVIS-1,1,-1)')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !      FORNOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)M2FIT(IR2FIT)
+< !    ENDDONOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)M2FIT(IR2FIT)
+< !    WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOW(IR2FIT)
+< !  ENDDOTE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOW(IR2FIT)
+< !  CLOSE(NCPLOF)F,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOW(IR2FIT)
+---
+> !! OPTIONAL OUTPUT FOR PLOTTING
+> !  ncplof = 7
+> !  WRITE(cspec,'(I2.2)')ispec
+> !  fnplof = 'visfit'//cspec//'.res'
+> !  OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+> !  DO ir2fit = 1, nr2fit
+> !    WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),om2fit(ir2fit)
+> !  ENDDO
+> !  WRITE(ncplof,*)
+> !  DO ir2fit = 1, nr2fit
+> !    fornow = acoefs(ncovis)
+> !    DO icoeff = ncovis-1,1,-1
+> !      fornow = fornow*tm2fit(ir2fit) + acoefs(icoeff)
+> !    ENDDO
+> !    WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),fornow(ir2fit)
+> !  ENDDO
+> !  CLOSE(ncplof)
+239,247c239,247
+< !C       OPTIONAL REPORT
+< !  DO IR2FIT = 1, NR2FIT
+< !    FORNOW = VISCCO(NCOVIS,ISPEC)
+< !    DO ICOEFF = NCOVIS-1,1,-1PEC)
+< !      FORNOW = FORNOW*TM2FIT(IR2FIT) + VISCCO(ICOEFF,ISPEC)
+< !    ENDDONOW = FORNOW*TM2FIT(IR2FIT) + VISCCO(ICOEFF,ISPEC)
+< ! WRITE(NCREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !  ENDDONCREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !  WRITE(NCREPT,*)(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+---
+> !! OPTIONAL REPORT
+> !  DO ir2fit = 1, nr2fit
+> !    fornow = viscco(ncovis,ispec)
+> !    DO icoeff = ncovis-1,1
+> !      fornow = fornow*tm2fit(ir2fit) + viscco(icoeff,ispec)
+> !    ENDDO
+> !    WRITE(ncrept,'(2(1PE12.4))')EXP(tm2fit(ir2fit))*trefgb,EXP(fornow)
+> !  ENDDO
+> !  WRITE(ncrept,*)
+56,59c56,59
+< !C     OPTIONAL OUTPUT FOR PLOTTING
+< ! INTEGER NCPLOFOUTPUT FOR PLOTTING
+< ! CHARACTER*50 FNPLOFT FOR PLOTTING
+< ! CHARACTER*2 CSPEC1,CSPEC2PLOTTING
+---
+> !! OPTIONAL OUTPUT FOR PLOTTING
+> ! INTEGER ncplof
+> ! CHARACTER*50 fnplof
+> ! CHARACTER*2 cspec1,cspec2
+142c142
+< !       EVALUATE THE NON-REDUCED TEMPERATURE NON-ZERO DIPOLE MOMENT
+---
+> !       EVALUATE THE NON-REDUCED TEMPERATURE
+170c170
+< !       EVALUATE THE NON-REDUCED TEMPERATURE ZERO DIPOLE MOMENT
+---
+> !       EVALUATE THE NON-REDUCED TEMPERATURE
+226c226
+< !     EVALUATE THE NON-REDUCED TEMPERATURE ZERO DIPOLE MOMENT
+---
+> !     EVALUATE THE NON-REDUCED TEMPERATURE
+284,301c284,301
+< !C         OPTIONAL OUTPUT FOR PLOTTING
+< !    NCPLOF = 7ONAL OUTPUT FOR PLOTTING
+< !    WRITE(CSPEC1,'(I2.2)')ISPECLOTTING
+< !    WRITE(CSPEC2,'(I2.2)')JSPECLOTTING
+< !    FNPLOF = 'diffit'//CSPEC1//CSPEC2//'.res'
+< !    OPEN(UNIT=NCPLOF,FILE=FNPLOF,FORM='FORMATTED')
+< !    DO IR2FIT = 1, NR2FIT=FNPLOF,FORM='FORMATTED')
+< !  WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    ENDDOCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    WRITE(NCPLOF,*)1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    DO IR2FIT = 1, NR2FIT4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !      FORNOW = ACOEFS(NCODIF))EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !      DO ICOEFF = NCODIF-1,1,-1XP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !        FORNOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)T(IR2FIT)
+< !      ENDDONOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)T(IR2FIT)
+< !      WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWFIT)
+< !    ENDDOTE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWFIT)
+< !    CLOSE(NCPLOF)F,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWFIT)
+---
+> !!   OPTIONAL OUTPUT FOR PLOTTING
+> !    ncplof = 7
+> !    WRITE(cspec1,'(I2.2)')ispec
+> !    WRITE(cspec2,'(I2.2)')jspec
+> !    fnplof = 'diffit'//cspec1//cspec2//'
+> !    OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+> !    DO ir2fit = 1, nr2fit
+> !      WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),om2fit(ir2fit)
+> !    ENDDO
+> !    WRITE(ncplof,*)
+> !    DO ir2fit = 1, nr2fit
+> !      fornow = acoefs(ncodif))
+> !      DO icoeff = ncodif-1,1,-1
+> !        fornow = fornow*tm2fit(ir2fit) + acoefs(icoeff)t(ir2fit)
+> !      ENDDO
+> !      WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),fornow
+> !    enddo
+> !    CLOSE(ncplof)
+320,328c320,328
+< !C         OPTIONAL REPORT
+< !    DO IR2FIT = 1, NR2FIT
+< !      FORNOW = DIFFCO(NCODIF,ISPEC,JSPEC)
+< !      DO ICOEFF = NCODIF-1,1,-1PEC,JSPEC)
+< !    FORNOW = FORNOW*TM2FIT(IR2FIT) + DIFFCO(ICOEFF,ISPEC,JSPEC)
+< !      ENDDO= FORNOW*TM2FIT(IR2FIT) + DIFFCO(ICOEFF,ISPEC,JSPEC)
+< ! WRITE(NCREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !    ENDDOREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !    WRITE(NCREPT,*)PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+---
+> !!   OPTIONAL REPORT
+> !    DO ir2fit = 1, nr2fit
+> !      fornow = diffco(ncodif,ispec,jspec)
+> !      DO icoeff = ncodif-1,1,-1
+> !        fornow = fornow*tm2fit(ir2fit) + diffco(icoeff,ispec,jspec)
+> !      ENDDO
+> !      WRITE(ncrept,'(2(1PE12.4))')EXP(tm2fit(ir2fit))*trefgb,EXP(fornow)
+> !    ENDDO
+> !    WRITE(ncrept,*)
+64,68c64,68
+< !C     OPTIONAL OUTPUT FOR PLOTTING
+< ! DOUBLE PRECISION TINCRMR PLOTTING
+< ! INTEGER NCPLOFON TINCRMR PLOTTING
+< ! CHARACTER*50 FNPLOFNCRMR PLOTTING
+< ! CHARACTER*2 CSPECOFNCRMR PLOTTING
+---
+> !! OPTIONAL OUTPUT FOR PLOTTING
+> ! DOUBLE PRECISION :: tincrm
+> ! INTEGER          :: ncplof
+> ! CHARACTER*50     :: fnplof
+> ! CHARACTER*2      :: cspec
+140,157c140,157
+< !C         OPTIONAL OUTPUT FOR PLOTTING
+< !    NCPLOF = 7ONAL OUTPUT FOR PLOTTING
+< !    WRITE(CSPEC,'(I2.2)')ISPECPLOTTING
+< !    FNPLOF = 'confit'//CSPEC//'.res'NG
+< !    OPEN(UNIT=NCPLOF,FILE=FNPLOF,FORM='FORMATTED')
+< !    TINCRM = 1.0D2OF,FILE=FNPLOF,FORM='FORMATTED')
+< !    NR2FIT = 1 + NINT((TFITHI-TFITLO)/TINCRM)TED')
+< !    TM2FIT(1) = TFITLO(TFITHI-TFITLO)/TINCRM)TED')
+< !    DO IR2FIT = 2, NR2FITITHI-TFITLO)/TINCRM)TED')
+< !      TM2FIT(IR2FIT) = TM2FIT(IR2FIT-1) + TINCRM')
+< !      FORNOW = CONDCO(NCOCON,ISPEC)T-1) + TINCRM')
+< !      DO ICOEFF = NCOCON-1,1,-1PEC)T-1) + TINCRM')
+< !        FORNOW = FORNOW*LOG(TM2FIT(IR2FIT)/TREFGB)
+< ! +               + CONDCO(ICOEFF,ISPEC)IT)/TREFGB)
+< !      ENDDO      + CONDCO(ICOEFF,ISPEC)IT)/TREFGB)
+< !      WRITE(NCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT),FORNOW
+< !    ENDDOTE(NCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT),FORNOW
+< !    CLOSE(NCPLOF)F,'(2(1PE12.4))')TM2FIT(IR2FIT),FORNOW
+---
+> !!   OPTIONAL OUTPUT FOR PLOTTING
+> !    ncplof = 7
+> !    WRITE(cspec,'(I2.2)')ispec
+> !    fnplof = 'confit'//cspec//'
+> !    OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+> !    tincrm = 1.0D2
+> !    nr2fit = 1 + NINT((tfithi-tfitlo)/tincrm)
+> !    tm2fit(1) = tfitlo
+> !    DO ir2fit = 2, nr2fit
+> !      tm2fit(ir2fit) = tm2fit(ir2fit-1) + tincrm
+> !      fornow = condco(ncocon,ispec)
+> !      DO icoeff = ncocon-1,1,-1
+> !        fornow = fornow*LOG(tm2fit(ir2fit)/trefgb)
+> ! +             + condco(icoeff,ispec)
+> !      ENDDO
+> !      WRITE(ncplof,'(2(1PE12.4))')tm2fit(ir2fit)
+> !    ENDDO
+> !    CLOSE(ncplof)
+198,199c198,199
+< !     COLLECT THE VALUES OF ASTAR AT NON-ZERO DIPOLE MOMENT (= ASTAR)
+< !     EVALUATE THE NON-REDUCED TEMPERATUREERO DIPOLE MOMENT (= ASTAR)
+---
+> !     COLLECT THE VALUES OF ASTAR AT NON-ZERO DIPOLE MOMENT
+> !     EVALUATE THE NON-REDUCED TEMPERATURE
+222,223c222,223
+< !     COLLECT THE VALUES OF ASTAR AT ZERO DIPOLE MOMENT,1)* (= ASTAR)
+< !     EVALUATE THE NON-REDUCED TEMPERATUREDIPOLE MOMENT,1)* (= ASTAR)
+---
+> !     COLLECT THE VALUES OF ASTAR AT ZERO DIPOLE MOMENT
+> !     EVALUATE THE NON-REDUCED TEMPERATURE
+399,415c399,415
+< !C         OPTIONAL OUTPUT FOR PLOTTING
+< !    NCPLOF = 7ONAL OUTPUT FOR PLOTTING
+< !    WRITE(CSPEC,'(I2.2)')ISPECPLOTTING
+< !    FNPLOF = 'confit'//CSPEC//'.res'NG
+< !    OPEN(UNIT=NCPLOF,FILE=FNPLOF,FORM='FORMATTED')
+< !    DO IR2FIT = 1, NR2FIT=FNPLOF,FORM='FORMATTED')
+< !    WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    ENDDO(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    WRITE(NCPLOF,*)2(1PE12.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !    DO IR2FIT = 1, NR2FIT2.4))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !      FORNOW = ACOEFS(NCOCON))')EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !      DO ICOEFF = NCOCON-1,1,-1)EXP(TM2FIT(IR2FIT)),OM2FIT(IR2FIT)
+< !        FORNOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)FIT(IR2FIT)
+< !      ENDDONOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)FIT(IR2FIT)
+< !      WRITE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWR2FIT)
+< !    ENDDOTE(NCPLOF,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWR2FIT)
+< !    CLOSE(NCPLOF)F,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT)),FORNOWR2FIT)
+---
+> !!   OPTIONAL OUTPUT FOR PLOTTING
+> !    ncplof = 7
+> !    WRITE(cspec,'(I2.2)')ispec
+> !    fnplof = 'confit'//cspec//'
+> !    OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+> !    DO ir2fit = 1, nr2fit
+> !    WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),om2fit(ir2fit)
+> !    ENDDO
+> !    WRITE(ncplof,*)
+> !    DO ir2fit = 1, nr2fiT
+> !      fornow = acoefs(ncocon)
+> !      DO icoeff = ncocon-1,1,-1
+> !        fornow = fornow*tm2fit(ir2fit) + acoefs(icoeff)
+> !      ENDDO
+> !      WRITE(ncplof,'(2(1PE12.4))')EXP(tm2fit(ir2fit)),fornow
+> !    ENDDO
+> !    CLOSE(ncplof)
+420c420
+< !   -------------------------------------------------------------------
+---
+> !   -------------------------------------------------------------
+427,435c427,435
+< !C         OPTIONAL REPORT
+< !    DO IR2FIT = 1, NR2FIT
+< !      FORNOW = CONDCO(NCOCON,ISPEC)
+< !      DO ICOEFF = NCOCON-1,1,-1PEC)
+< !        FORNOW = FORNOW*TM2FIT(IR2FIT) + CONDCO(ICOEFF,ISPEC)
+< !      ENDDONOW = FORNOW*TM2FIT(IR2FIT) + CONDCO(ICOEFF,ISPEC)
+< ! WRITE(NCREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !    ENDDOREPT,'(2(1PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+< !    WRITE(NCREPT,*)PE12.4))')EXP(TM2FIT(IR2FIT))*TREFGB,EXP(FORNOW)
+---
+> !!   OPTIONAL REPORT
+> !    DO ir2fit = 1, nr2fit
+> !      fornow = condco(ncocon,ispec)
+> !      DO icoeff = ncocon-1,1,-1
+> !        fornow = fornow*tm2fit(ir2fit) + condco(icoeff,ispec)
+> !      ENDDO
+> !      WRITE(ncrept,'(2(1PE12.4))')EXP(tm2fit(ir2fit))*trefgb,EXP(fornow)
+> !    ENDDO
+> !    WRITE(NCREPT,*)
+449c449
+< ! CALL NONDIMPORT DIMENSIONLESS NUMBERS
+---
+> ! CALL nondim
+18a19
+> ! 10-MAR-2026:  RSC BUG FIX TDR EVALUATION
+55c56
+< DOUBLE PRECISION :: omvr22(ntrdmx),omvr12(ntrdmx),omvr13(ntrdmx)
+---
+> !DOUBLE PRECISION :: omvr22(ntrdmx),omvr12(ntrdmx),omvr13(ntrdmx)
+71,74c72,75
+< !C     OPTIONAL OUTPUT FOR PLOTTING
+< ! INTEGER NCPLOFOUTPUT FOR PLOTTING
+< ! CHARACTER*50 FNPLOFT FOR PLOTTING
+< ! CHARACTER*2 CSPEC1,CSPEC2PLOTTING
+---
+> ! OPTIONAL OUTPUT FOR PLOTTING
+>  INTEGER ncplof
+>  CHARACTER*50 fnplof
+>  CHARACTER*2 cspec1,cspec2
+165c166
+< !       EVALUATE THE NON-REDUCED TEMPERATURES MOMENT
+---
+> !       EVALUATE THE NON-REDUCED TEMPERATURES
+221,226c222,224
+< !       RATIOS OF COLLISION INTEGRALS
+< !       OMEGA(2,2)*/OMEGA(1,1)* = ASTAR
+< !       OMEGA(1,2)*/OMEGA(1,1)* = CSTAR
+< !       OMEGA(1,3)*/OMEGA(1,1)* = (5*CSTAR-BSTAR)/4
+< !       COLLECT THE VALUES AT ZERO DIPOLE MOMENT)/4
+< !       EVALUATE THE NON-REDUCED TEMPERATURESENT)/4
+---
+> !       RATIOS OF COLLISION INTEGRALS ASTAR,BSTAR,CSTAR
+> !       COLLECT THE VALUES AT ZERO DIPOLE MOMENT
+> !       EVALUATE THE NON-REDUCED TEMPERATURES
+298,303c296,298
+< !     RATIOS OF COLLISION INTEGRALS
+< !     OMEGA(2,2)*/OMEGA(1,1)* = ASTAR
+< !     OMEGA(1,2)*/OMEGA(1,1)* = CSTAR
+< !     OMEGA(1,3)*/OMEGA(1,1)* = (5*CSTAR-BSTAR)/4
+< !     COLLECT THE VALUES AT ZERO DIPOLE MOMENT)/4
+< !     EVALUATE THE NON-REDUCED TEMPERATURESENT)/4
+---
+> !     RATIOS OF COLLISION INTEGRALS ASTAR,BSTAR,CSTAR
+> !     COLLECT THE VALUES AT ZERO DIPOLE MOMENT
+> !     EVALUATE THE NON-REDUCED TEMPERATURES
+338a334
+> !   RSC BUG FIX TDR EVALUATION
+341,342c337,338
+< !   OMEGA(2,2)*/OMEGA(1,1)* = ASTAR
+<     DO irtemp = 1, ntrdcr
+---
+> !   DIAGNOSTICS
+>     WRITE(6,'(3I6)')jspec,ispec,ntrdcr
+344,345c340,376
+<       tmvals(irtemp) = tmtmaa(irtemp)
+<       omvr22(irtemp) = omtmaa(irtemp)
+---
+> !   ===========================================================================
+> !
+> !!   OMEGA(2,2)*/OMEGA(1,1)* = ASTAR
+> !    DO irtemp = 1, ntrdcr
+> !
+> !      tmvals(irtemp) = tmtmaa(irtemp)
+> !      omvr22(irtemp) = omtmaa(irtemp)
+> !
+> !    END DO
+> !
+> !!   OMEGA(1,2)*/OMEGA(1,1)* = CSTAR
+> !    DO irtemp = 1, ntrdcr
+> !
+> !      omvr12(irtemp) = cubint(tmtmcc,omtmcc,ntrdcc,tmvals(irtemp))
+> !
+> !    END DO
+> !
+> !!   OMEGA(1,3)*/OMEGA(1,1)* = (5*CSTAR-BSTAR)/4
+> !    DO irtemp = 1, ntrdcr
+> !
+> !      omvr13(irtemp) = cubint(tmtmbb,omtmbb,ntrdbb,tmvals(irtemp))
+> !      omvr13(irtemp) = qrtr*(five*omvr12(irtemp) - omvr13(irtemp))
+> !
+> !    END DO
+> !
+> !!   LINEAR COMBINATIONS OF COLLISION INTEGRALS
+> !!   AASTAR(ALPHA,BETA),BBSTAR(ALPHA,BETA),CCSTAR(ALPHA,BETA)
+> !!   NOT TO BE CONFUSED WITH ASTAR,BSTAR,CSTAR
+> !    DO irtemp = 1, ntrdcr
+> !
+> !      aastar(irtemp) = half*omvr22(irtemp)
+> !      bbstar(irtemp) = thrd*(five*omvr12(irtemp) - omvr13(irtemp))
+> !      ccstar(irtemp) = thrd*omvr12(irtemp)
+> !
+> !    END DO
+> !
+> !   ===========================================================================
+347c378,379
+<     END DO
+---
+> !   DIAGNOSTICS
+>     WRITE(6,'(3I6)')jspec,ispec,ntrdcr
+349c381
+< !   OMEGA(1,2)*/OMEGA(1,1)* = CSTAR
+---
+> !   ASTAR
+352c384,385
+<       omvr12(irtemp) = cubint(tmtmcc,omtmcc,ntrdcc,tmvals(irtemp))
+---
+>       tmvals(irtemp) = tmtmaa(irtemp)
+>       aastar(irtemp) = omtmaa(irtemp)
+356c389
+< !   OMEGA(1,3)*/OMEGA(1,1)* = (5*CSTAR-BSTAR)/4
+---
+> !   BSTAR
+359,360c392
+<       omvr13(irtemp) = cubint(tmtmbb,omtmbb,ntrdbb,tmvals(irtemp))
+<       omvr13(irtemp) = qrtr*(five*omvr12(irtemp) - omvr13(irtemp))
+---
+>       bbstar(irtemp) = cubint(tmtmbb,omtmbb,ntrdbb,tmvals(irtemp))
+364,366c396
+< !   LINEAR COMBINATIONS OF COLLISION INTEGRALS
+< !   AASTAR(ALPHA,BETA),BBSTAR(ALPHA,BETA),CCSTAR(ALPHA,BETA)
+< !   NOT TO BE CONFUSED WITH ASTAR,BSTAR,CSTARTAR(ALPHA,BETA)
+---
+> !   CSTAR
+369,371c399
+<       aastar(irtemp) = half*omvr22(irtemp)
+<       bbstar(irtemp) = thrd*(five*omvr12(irtemp) - omvr13(irtemp))
+<       ccstar(irtemp) = thrd*omvr12(irtemp)
+---
+>       ccstar(irtemp) = cubint(tmtmcc,omtmcc,ntrdcc,tmvals(irtemp))
+374a403,440
+> !   OPTIONAL OUTPUT FOR PLOTTING
+>     ncplof = 7
+>     WRITE(cspec1,'(I2.2)')ispec
+>     WRITE(cspec2,'(I2.2)')jspec
+>     fnplof = 'rrstar'//cspec1//cspec2//'.res'
+>     OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+>     DO irtemp = 1, ntrdcr
+>       thetar = two*omtmaa(irtemp) + five
+>       thetar = thetar*(six*omtmcc(irtemp) - five)
+>       fornow = sxteen*omtmaa(irtemp)-twelve*omtmbb(irtemp)+fftyfv
+>       fornow = fornow*omtmaa(irtemp)
+>       om2fit(irtemp) = half*ffteen*thetar/fornow
+>       WRITE(ncplof,'(2(1PE12.4))')tredaa(irtemp),om2fit(irtemp)
+>     ENDDO
+>     WRITE(ncplof,*)
+>     CLOSE(ncplof)
+>     fnplof = 'aastar'//cspec1//cspec2//'.res'
+>     OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+>     DO irtemp = 1, ntrdcr
+>       WRITE(ncplof,'(2(1PE12.4))')tredaa(irtemp),omtmaa(irtemp)
+>     ENDDO
+>     WRITE(ncplof,*)
+>     CLOSE(ncplof)
+>     fnplof = 'bbstar'//cspec1//cspec2//'.res'
+>     OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+>     DO irtemp = 1, ntrdcr
+>       WRITE(ncplof,'(2(1PE12.4))')tredbb(irtemp),omtmbb(irtemp)
+>     ENDDO
+>     WRITE(ncplof,*)
+>     CLOSE(ncplof)
+>     fnplof = 'ccstar'//cspec1//cspec2//'.res'
+>     OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+>     DO irtemp = 1, ntrdcr
+>       WRITE(ncplof,'(2(1PE12.4))')tredcc(irtemp),omtmcc(irtemp)
+>     ENDDO
+>     WRITE(ncplof,*)
+>     CLOSE(ncplof)
+> 
+422c488
+<     CALL polfit(tm2fit,om2fit,nr2fit,nfitmx, acoefs,ncotdr,nfcomx,chisqr)
+---
+>     CALL polfit(tm2fit,om2fit,nr2fit,nfitmx,acoefs,ncotdr,nfcomx,chisqr)
+424,441c490,507
+< !C         OPTIONAL OUTPUT FOR PLOTTING
+< !    NCPLOF = 7ONAL OUTPUT FOR PLOTTING
+< !    WRITE(CSPEC1,'(I2.2)')ISPECLOTTING
+< !    WRITE(CSPEC2,'(I2.2)')JSPECLOTTING
+< !    FNPLOF = 'tdrfit'//CSPEC1//CSPEC2//'.res'
+< !    OPEN(UNIT=NCPLOF,FILE=FNPLOF,FORM='FORMATTED')
+< !    DO IR2FIT = 1, NR2FIT=FNPLOF,FORM='FORMATTED')
+< !  WRITE(NCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !    ENDDOCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !    WRITE(NCPLOF,*)1PE12.4))')TM2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !    DO IR2FIT = 1, NR2FIT4))')TM2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !      FORNOW = ACOEFS(NCOTDR))TM2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !      DO ICOEFF = NCOTDR-1,1,-1M2FIT(IR2FIT)*TREFGB,OM2FIT(IR2FIT)
+< !        FORNOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)FIT(IR2FIT)
+< !      ENDDONOW = FORNOW*TM2FIT(IR2FIT) + ACOEFS(ICOEFF)FIT(IR2FIT)
+< !      WRITE(NCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOWFIT)
+< !    ENDDOTE(NCPLOF,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOWFIT)
+< !    CLOSE(NCPLOF)F,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOWFIT)
+---
+> !   OPTIONAL OUTPUT FOR PLOTTING
+>     ncplof = 7
+>     WRITE(cspec1,'(I2.2)')ispec
+>     WRITE(cspec2,'(I2.2)')jspec
+>     fnplof = 'tdrfit'//cspec1//cspec2//'.res'
+>     OPEN(UNIT=ncplof,FILE=fnplof,FORM='FORMATTED')
+>     DO ir2fit = 1, nr2fit
+>       WRITE(ncplof,'(2(1PE12.4))')tm2fit(ir2fit)*trefgb,om2fit(ir2fit)
+>     ENDDO
+>     WRITE(ncplof,*)
+> !  DO ir2fit = 1, nr2fit
+> !    fornow = acoefs(ncotdr)
+> !    DO icoeff = ncotdr-1,1,-1
+> !      fornow = fornow*tm2fit(ir2fit) + acoefs(icoeff)
+> !    ENDDO
+> !    WRITE(ncplof,'(2(1PE12.4))')tm2fit(ir2fit)*trefgb,fornow
+> !  ENDDO
+> !  CLOSE(ncplof)
+450,458c516,524
+< !C         OPTIONAL REPORT
+< !    DO IR2FIT = 1, NR2FIT
+< !      FORNOW = TDRCCO(NCOTDR,ISPEC,JSPEC)
+< !      DO ICOEFF = NCOTDR-1,1,-1PEC,JSPEC)
+< !    FORNOW = FORNOW*TM2FIT(IR2FIT) + TDRCCO(ICOEFF,ISPEC,JSPEC)
+< !      ENDDO= FORNOW*TM2FIT(IR2FIT) + TDRCCO(ICOEFF,ISPEC,JSPEC)
+< !      WRITE(NCREPT,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOW)
+< !    ENDDOTE(NCREPT,'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOW)
+< !    WRITE(NCREPT,*)'(2(1PE12.4))')TM2FIT(IR2FIT)*TREFGB,FORNOW)
+---
+> !! OPTIONAL REPORT
+> !    DO ir2fit = 1, nr2fit
+> !      fornow = tdrcco(ncotdr,ispec,jspec)
+> !      DO icoeff = ncotdr-1,1,-1
+> !    fornow = fornow*tm2fit(ir2fit) + tdrcco(icoeff,ispec,jspec)
+> !      ENDDO
+> !      WRITE(ncrept,'(2(1PE12.4))')tm2fit(ir2fit)*trefgb,fornow)
+> !    ENDDO
+> !    WRITE(ncrept,*)
+148c148
+<         pranno(irtemp),shmdno(irtemp),clewno(irtemp)
+---
+>                  pranno(irtemp),shmdno(irtemp),clewno(irtemp)
+214c214
+< ! LOOP OVER SINGULAR VALUESDIAGONAL FORM
+---
+> ! LOOP OVER SINGULAR VALUES
+276c276
+< !   NEXT QR TRANSFORMATIONar+SIGN(gvar,fvar)))-hvar))/xvar
+---
+> !   NEXT QR TRANSFORMATION
+76c76
+< !   THIS IS THE DIVIDE BY W(J) .
+---
+> !   THIS IS THE DIVIDE BY W(J)
+1c1
+< SUBROUTINE parser(aline,nparse,numstr,lenstr,parstr,istr,istotl)
+---
+> FUNCTION chkstr(string,lenstr,icheck)
+8c8
+< ! PARSER
+---
+> ! CHKSTR
+17,18c17
+< ! 18-SEP-2002:  CREATED
+< ! 06-FEB-2026:  RSC BUG FIX END OF LINE
+---
+> ! 21-SEP-2002:  CREATED
+22c21
+< ! PARSES A LINE OF DATA FOR PPDUCK
+---
+> ! CHECKS FORMAT OF CHARACTER STRING IN PPTHRM
+29,30c28,39
+< CHARACTER (LEN=50), PARAMETER ::  &
+<   blanks='                                                  '
+---
+> INTEGER, PARAMETER :: ichnul=0
+> INTEGER, PARAMETER :: ichars=1
+> INTEGER, PARAMETER :: ichend=2
+> INTEGER, PARAMETER :: ichint=3
+> INTEGER, PARAMETER :: ichsnt=4
+> INTEGER, PARAMETER :: ichrno=5
+> INTEGER, PARAMETER :: ichfno=6
+> 
+> 
+> ! FUNCTION
+> ! ========
+> LOGICAL :: chkstr
+35,41c44,46
+< CHARACTER (LEN=*), INTENT(IN)   :: aline
+< INTEGER, INTENT(IN)             :: nparse
+< INTEGER, INTENT(IN)             :: numstr
+< INTEGER, INTENT(OUT)            :: lenstr(numstr)
+< CHARACTER (LEN=50), INTENT(OUT) :: parstr(numstr)
+< INTEGER, INTENT(OUT)            :: istr
+< INTEGER, INTENT(OUT)            :: istotl
+---
+> CHARACTER (LEN=50), INTENT(IN)           :: string
+> INTEGER, INTENT(IN)                      :: lenstr
+> INTEGER, INTENT(IN)                      :: icheck
+46,48c51,52
+< INTEGER :: iparse,ilen
+< CHARACTER (LEN=1) :: parchr
+< LOGICAL :: onword
+---
+> INTEGER :: istr
+> LOGICAL :: flgstr
+52a57
+> chkstr = .false.
+54,79c59,62
+< ! INITIALISE PARSER
+< onword = .false.
+< iparse = 1
+< istotl = 0
+< istr = 0
+< ilen = 0
+< 1000  CONTINUE
+< 
+< ! PICK THE NEXT CHARACTER
+< parchr = aline(iparse:iparse)
+< 
+< IF(onword)THEN
+< 
+< ! CURRENTLY BUILDING A STRING
+<   IF(parchr == ' ')THEN
+< 
+< !   STRING IS FINISHED
+<     onword = .false.
+<     lenstr(istr) = ilen
+<     istotl = istotl + lenstr(istr)
+< 
+<   ELSE
+< 
+< !   STRING IS NOT FINISHED
+<     ilen = ilen + 1
+<     parstr(istr)(ilen:ilen) = parchr
+---
+> ! NULL CASE
+> IF(icheck == ichnul)THEN
+>   chkstr = .true.
+> END IF
+80a64,79
+> ! CHECK STRING IS STRICTLY A CHARACTER STRING
+> IF(icheck == ichars)THEN
+>   istr = 0
+>   1000    CONTINUE
+>   istr = istr + 1
+>   flgstr = ((string(istr:istr) >= 'A').AND.(string(istr:istr) <= 'Z'))
+>   flgstr = flgstr  &
+>       .OR.((string(istr:istr) >= 'a').AND.(string(istr:istr) <= 'z'))
+>   flgstr = flgstr  &
+>       .OR.((string(istr:istr) >= '0').AND.(string(istr:istr) <= '9'))
+>   IF(flgstr)THEN
+>     IF(istr < lenstr)THEN
+>       GO TO 1000
+>     ELSE
+>       chkstr = .true.
+>     END IF
+81a81,82
+> ! END OF LOOP 1000
+> END IF
+83,98c84,88
+< ELSE
+< 
+< ! NOT CURRENTLY BUILDING A STRING
+<   IF(parchr == ' ')THEN
+< 
+< !   STRIP THE BLANK
+<     CONTINUE
+< 
+<   ELSE
+< 
+< !   BEGIN A NEW STRING
+<     onword = .true.
+<     istr = istr + 1
+<     ilen = 1
+<     parstr(istr) = blanks
+<     parstr(istr)(1:1) = parchr
+---
+> ! CHECK FOR END
+> IF(icheck == ichend)THEN
+>   IF((string(1:lenstr) == 'END') .OR.(string(1:lenstr) == 'end')  &
+>       .OR.(string(1:lenstr) == 'End'))chkstr = .true.
+> END IF
+99a90,101
+> ! CHECK STRING REPRESENTS AN UNSIGNED INTEGER
+> IF(icheck == ichint)THEN
+>   istr = 0
+>   3000    CONTINUE
+>   istr = istr + 1
+>   flgstr = ((string(istr:istr) >= '0').AND.(string(istr:istr) <= '9'))
+>   IF(flgstr)THEN
+>     IF(istr < lenstr)THEN
+>       GO TO 3000
+>     ELSE
+>       chkstr = .true.
+>     END IF
+100a103,104
+> ! END OF LOOP 3000
+> END IF
+101a106,120
+> ! CHECK STRING REPRESENTS A SIGNED INTEGER
+> IF(icheck == ichsnt)THEN
+>   istr = 0
+>   4000    CONTINUE
+>   istr = istr + 1
+>   flgstr = ((string(istr:istr) >= '0').AND.(string(istr:istr) <= '9'))
+>   IF(istr == 1)flgstr = flgstr.OR.(string(istr:istr) == '-')
+>   IF(flgstr)THEN
+>     IF(istr < lenstr)THEN
+>       GO TO 4000
+>     ELSE
+>       chkstr = .true.
+>     END IF
+>   END IF
+> ! END OF LOOP 4000
+104,112c123,142
+< ! PREPARE FOR NEXT CHARACTER
+< iparse = iparse + 1
+< IF(iparse <= nparse)THEN
+<   GO TO 1000
+< ELSE
+< ! END OF LINE - FINISH STRING AND DROP THROUGH
+< ! RSC BUG FIX END OF LINE
+< !  CONTINUE
+<   lenstr(istr) = ilen
+---
+> ! CHECK STRING COULD REPRESENT A REAL NUMBER
+> ! IN F,D OR E FORMAT
+> IF(icheck == ichrno)THEN
+>   istr = 0
+>   5000    CONTINUE
+>   istr = istr + 1
+>   flgstr = ((string(istr:istr) >= '0').AND.(string(istr:istr) <= '9'))
+>   flgstr = flgstr.OR.(string(istr:istr) == '-')
+>   flgstr = flgstr.OR.(string(istr:istr) == '+')
+>   flgstr = flgstr.OR.(string(istr:istr) == '.')
+>   flgstr = flgstr.OR.(string(istr:istr) == 'D')
+>   flgstr = flgstr.OR.(string(istr:istr) == 'E')
+>   IF(flgstr)THEN
+>     IF(istr < lenstr)THEN
+>       GO TO 5000
+>     ELSE
+>       chkstr = .true.
+>     END IF
+>   END IF
+> ! END OF LOOP 5000
+115c145,163
+< ! END OF LOOP 1000
+---
+> ! CHECK STRING COULD REPRESENT A REAL NUMBER
+> ! IN F FORMAT ONLY
+> IF(icheck == ichfno)THEN
+>   istr = 0
+>   6000    CONTINUE
+>   istr = istr + 1
+>   flgstr = ((string(istr:istr) >= '0').AND.(string(istr:istr) <= '9'))
+>   flgstr = flgstr.OR.(string(istr:istr) == '-')
+>   flgstr = flgstr.OR.(string(istr:istr) == '+')
+>   flgstr = flgstr.OR.(string(istr:istr) == '.')
+>   IF(flgstr)THEN
+>     IF(istr < lenstr)THEN
+>       GO TO 6000
+>     ELSE
+>       chkstr = .true.
+>     END IF
+>   END IF
+> ! END OF LOOP 6000
+> END IF
+119c167
+< END SUBROUTINE parser
+---
+> END FUNCTION chkstr
+18d17
+< ! 30-SEP-2024:  RSC MODIFIED FOR PPDUCK
+22c21
+< ! HANDLES ERRORS IN PPDUCK
+---
+> ! HANDLES ERRORS IN PPDIFF
+53c52
+<   WRITE(ncherr,*)'- stopping PPDUCK...'
+---
+>   WRITE(ncherr,*)'- stopping PPDIFF...'
+58c57
+<   WRITE(ncherr,*)'- exiting from PPDUCK'
+---
+>   WRITE(ncherr,*)'- exiting from PPDIFF'
+66,70c65,69
+< 9100  FORMAT('Information: ',a50)
+< 9200  FORMAT('Warning: ',a50)
+< 9300  FORMAT('Error: ',a50)
+< 9400  FORMAT('Serious error: ',a50)
+< 9500  FORMAT('Fatal error: ',a50)
+---
+> 9100  FORMAT('Information: ',A50)
+> 9200  FORMAT('Warning: ',A50)
+> 9300  FORMAT('Error: ',A50)
+> 9400  FORMAT('Serious error: ',A50)
+> 9500  FORMAT('Fatal error: ',A50)

@@ -1,0 +1,10 @@
+#!/bin/sh
+#
+#  script to make ppradn
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -Wall -o ppradn \
+ppradn.F90 parser.F90 chkstr.F90 erhand.F90 -lm
+#
+exit

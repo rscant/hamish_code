@@ -1,0 +1,11 @@
+#
+#  data file for HAMORF: morphing tool for hamish
+#
+#
+#
+#   no of processors; input, output
+     1     8
+#   data file formats: input, output: 0=unformatted, 1=formatted
+     1     1
+#
+# end of file

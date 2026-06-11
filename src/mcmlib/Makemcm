@@ -1,0 +1,57 @@
+#!/bin/sh
+#
+#  Makes a library of the Morton code manipulation routines
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -fimplicit-none  -Wall -c data_types.F90
+mpifort -O3 -fimplicit-none  -Wall -c com_mcmlib.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcinit.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccnew.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcread.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcrite.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcredn.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcritn.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcco2i.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcci2o.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcxyzc.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccxyz.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcincr.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcincl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcdecr.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcdecl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccopy.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccopl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccomp.F90
+mpifort -O3 -fimplicit-none  -Wall -c mccoml.F90
+mpifort -O3 -fimplicit-none  -Wall -c mchire.F90
+mpifort -O3 -fimplicit-none  -Wall -c mclowr.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcglvl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcplvl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mctlvl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcstor.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcrtrv.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcscpy.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcmtor.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcmtrv.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcshft.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcgoct.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcgocr.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcrtbl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcptbl.F90
+mpifort -O3 -fimplicit-none  -Wall -c mcmove.F90
+#
+ar rcsv mcmlib.a \
+        mcinit.o mccnew.o mcread.o mcrite.o mcredn.o mcritn.o \
+        mcci2o.o mcco2i.o \
+        mcxyzc.o mccxyz.o \
+        mcincr.o mcincl.o mcdecr.o mcdecl.o \
+	mccopy.o mccopl.o mccomp.o mccoml.o \
+        mchire.o mclowr.o mcglvl.o mcplvl.o mctlvl.o \
+        mcgoct.o mcgocr.o \
+	mcstor.o mcrtrv.o mcscpy.o mcmtor.o mcmtrv.o mcshft.o mcmove.o \
+        mcrtbl.o mcptbl.o
+#
+rm *.o
+#
+exit

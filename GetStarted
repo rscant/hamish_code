@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# Getting started script for HAMISH v2.1
+#
+#
+cd src
+#
+./Allmake
+#
+cp ../casefiles/default/25step_mavt/com_hamish_25step_mavt_radn.F90 com_hamish.F90
+#
+touch *.F90
+make
+#
+cd ../run
+#
+cp ../casefiles/default/25step_mavt/cont_25step_mavt_soret_dufour_radn.dat cont.dat
+cp ../casefiles/default/25step_mavt/chem_25step.dat chem.dat
+cp ../casefiles/default/25step_mavt/diff_25step.dat diff.dat
+cp ../casefiles/default/25step_mavt/radn_25step.dat radn.dat
+cp ../casefiles/default/25step_mavt/dmpi_25step_mavt_soret_dufour_radn.dat dmpi0000000.dat 
+#
+./Hamish 1 > hamish.res
+#
+cp gnufiles/tsteps.gnu .
+cp gnufiles/flame25.gnu .
+#
+exit

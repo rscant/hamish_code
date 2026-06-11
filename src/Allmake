@@ -1,0 +1,104 @@
+#!/bin/sh
+#
+#
+#
+#
+echo 'ppthrm'
+cd ppchem/codes/ppthrm
+./Makept
+cp ppthrm ../..
+cd ../../..
+#
+echo 'ppchem'
+cd ppchem/codes/ppchem
+./Makepp
+cp ppchem ../..
+cd ../../..
+#
+echo 'pphfit'
+cd ppchem/codes/pphfit
+./Makehfit
+cp pphfit ../..
+cd ../../..
+#
+echo 'ppdiff'
+cd ppchem/codes/ppdiff
+./Makepd
+cp ppdiff ../..
+cd ../../..
+#
+echo 'ppdfit'
+cd ppchem/codes/ppdfit
+./Makedfit
+cp ppdfit ../..
+cd ../../..
+#
+echo 'ppradn'
+cd ppchem/codes/ppradn
+./Makeradn
+cp ppradn ../..
+cd ../../..
+#
+echo 'ppchkn'
+cd ppchem/codes/ppchkn
+./Makepk
+cp ppchkn ../..
+cd ../../..
+#
+echo 'ppduck'
+cd ppchem/codes/ppduck
+./Makeduck
+cp ppduck ../..
+cd ../../..
+#
+echo 'parlib'
+cd parlib
+./Makepar
+cd ..
+#
+echo 'rndlib'
+cd rndlib
+./Makeran
+cd ..
+#
+echo 'octlib'
+cd octlib
+./Makeoct
+cd ..
+#
+echo 'mcmlib'
+cd mcmlib
+./Makemcm
+cd ..
+#
+echo 'hamorf'
+cd hamorf_source
+./Makemorf
+mv hamorf ..
+cd ..
+#
+echo 'toview'
+cd toview_source
+cd toview_source_rsc
+./Makeview
+mv toview ../toview_rsc
+cd ..
+cd toview_source_ua
+./Makeview
+mv toview ../toview_ua
+cd ..
+cp toview_rsc ../toview
+#cp toview_ua ../toview
+cd ..
+#
+echo 'stoich'
+cd stoich_source
+./Makestoich
+mv stoich ..
+cd ..
+#
+echo 'hamish'
+rm hamish
+make
+#
+exit

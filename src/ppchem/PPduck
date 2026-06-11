@@ -1,0 +1,53 @@
+#!/bin/sh
+#
+# Script to create molecular transport data files
+# for DNS codes SENGA2 and HAMISH
+#
+# using CHEMKIN input files with molecular transport interpreter ppduck
+#
+# RS Cant, 30-SEP-2024
+#
+# Runs from directory ppchem
+#
+# Argument required:
+# $1 name of the mechanism
+#
+# Data files required:
+# in subdirectory chkndata
+# (optional) transport data file in CHEMKIN format:  $1.trn
+#
+# in subdirectory output:
+# species file:         $1.spc
+# thermo data file:     $1.thr
+#
+# Note that the default reference pressure is fixed at 1.0D5 Pa
+# A different reference pressure may be set if required
+# by editing the thermo input file
+#
+# in subdtrectory diffdata:
+# diffusion data source files:  collision.dat
+#                               diffusion.dat
+#
+# Output files created:
+# in subdirectory output
+# diffusion data file:      $1_chkn.dif
+#
+# Molecular transport data
+cp chkndata/$1.trn tran.trn
+cp mechanisms/$1_chkn.spc spec.spc
+cp output/$1_chkn.thr thrm.thr
+./ppduck
+cp diff.dif output/$1_chkn.dif
+#
+# Molecular transport data refitted
+./ppdfit
+cp diffit.dif output/$1dfit_chkn.dif
+#
+# Cleanup
+rm spec.spc
+rm thrm.thr
+rm tran.trn
+rm diff.dif
+rm diffit.dif
+#
+exit

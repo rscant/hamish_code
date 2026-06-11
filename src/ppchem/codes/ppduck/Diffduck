@@ -1,0 +1,37 @@
+#!/bin/sh
+#
+#  script to diff ppduck against ppdiff
+#
+#
+#
+diff com_diffin.F90 com_diffin.F90
+diff com_ppdcom.F90 com_ppdcom.F90
+diff ppduck.F90 ../ppdiff/ppdiff.F90
+diff fndchk.F90 ../ppdiff/fndchk.F90
+diff pdspec.F90 ../ppdiff/pdspec.F90
+diff pdthmo.F90 ../ppdiff/pdthmo.F90
+diff pdtran.F90 ../ppdiff/pdtran.F90
+diff pdtrin.F90 ../ppdiff/pdtrin.F90
+diff pdcoll.F90 ../ppdiff/pdcoll.F90
+diff pdconv.F90 ../ppdiff/pdconv.F90
+diff moltab.F90 ../ppdiff/moltab.F90
+diff visdat.F90 ../ppdiff/visdat.F90
+diff difdat.F90 ../ppdiff/difdat.F90
+diff condat.F90 ../ppdiff/condat.F90
+diff tdrdat.F90 ../ppdiff/tdrdat.F90
+diff outmol.F90 ../ppdiff/outmol.F90
+diff nondim.F90 ../ppdiff/nondim.F90
+diff cubint.F90 ../ppdiff/cubint.F90
+diff polfit.F90 ../ppdiff/polfit.F90
+diff svdfit.F90 ../ppdiff/svdfit.F90
+diff svdcmp.F90 ../ppdiff/svdcmp.F90
+diff svbksb.F90 ../ppdiff/svbksb.F90
+diff svdvar.F90 ../ppdiff/svdvar.F90
+diff pythag.F90 ../ppdiff/pythag.F90
+diff bfunct.F90 ../ppdiff/bfunct.F90
+diff parser.F90 ../ppdiff/chkstr.F90
+diff allcap.F90 ../ppdiff/allcap.F90
+diff erline.F90 ../ppdiff/erline.F90
+diff erhand.F90 ../ppdiff/erhand.F90
+#
+exit

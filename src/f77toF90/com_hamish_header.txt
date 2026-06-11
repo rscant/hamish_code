@@ -1,0 +1,4 @@
+MODULE com_hamish
+
+use data_types
+

@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make hamorf
+#
+# RSC 18-FEB-2021 modified for ARCHER
+#
+ftn -o hamorf -O3 -fimplicit-none -Wall hamorf.f ../mcmlib/mcmlib.a
+#
+exit

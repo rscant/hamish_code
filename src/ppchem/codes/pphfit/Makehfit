@@ -1,0 +1,10 @@
+#!/bin/sh
+#
+#  script to make pphfit
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -Wall -o pphfit com_pphfit.F90 pphfit.F90 \
+                     chmfin.F90 trefit.F90 chmout.F90 polcoe.F90 -lm
+#
+exit

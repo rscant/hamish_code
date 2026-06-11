@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make toview
+#
+# F90 version using mpifort
+#
+mpifort -o toview -O3 -fimplicit-none -Wall toview.F90
+#
+exit

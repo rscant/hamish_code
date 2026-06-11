@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make stoich
+#
+# F90 version using mpifort
+#
+mpifort -o stoich -O3 -fimplicit-none -Wall stoich.F90
+#
+exit

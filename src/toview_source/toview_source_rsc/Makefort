@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make tofort
+#
+# RSC 30-AUG-2021 modified for HDF5 on ARCHER2
+#
+ftn -o tofort -O3 -fimplicit-none -Wall tofort.F90
+#
+exit

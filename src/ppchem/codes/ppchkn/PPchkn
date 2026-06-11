@@ -1,0 +1,46 @@
+#!/bin/sh
+#
+# Script to create chemistry data files
+# for DNS codes SENGA2 and HAMISH
+#
+# RS Cant, 10-SEP-2024
+#
+# Runs from directory ppchkn
+#
+# Argument required:
+# $1 name of the mechanism
+#
+# Data files required:
+# in subdirectory input
+# mechanism file:       $1.chk
+# thermochemical file:  $1.cth
+#
+# Note that the reference pressure is fixed at 1.0D5 Pa
+# A different reference pressure may be set if required
+# by editing the chemistry output file
+#
+# Output files created:
+# in subdirectory output
+# species file:    $1.spc
+# mechanism file:  $1.mec
+# summary file:    $1.out
+#
+# Chemistry data
+# cp input/$1.chk chem.dat
+# cp input/$1.cth therm.dat
+cp $1.chk chem.dat
+cp $1.cth thermo.dat
+./ppchkn
+#cp spec.spc output/$1.spc
+#cp mech.mec output/$1.mec
+#cp chem.out output/$1.out
+#cp summary.out output/$1.out
+#
+# Cleanup
+#rm chem.dat
+#rm therm.dat
+#rm spec.spc
+#rm mech.mec
+#rm summary.out
+#
+exit

@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make dmpfix
+#
+# F90 version using mpifort
+#
+mpifort -o dmpfix -O3 -fimplicit-none -Wall dmpfix.F90
+#
+exit

@@ -1,0 +1,15 @@
+#!/bin/sh
+#
+#  script to make ppdiff
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -Wall -o ppdiff com_diffin.F90 com_ppdcom.F90 ppdiff.F90 \
+fndchk.F90 pdspec.F90 pdthmo.F90 pddiff.F90 pdcoll.F90 \
+moltab.F90 visdat.F90 difdat.F90 condat.F90 tdrdat.F90 outmol.F90 \
+nondim.F90 \
+cubint.F90 polfit.F90 \
+svdfit.F90 svdcmp.F90 svbksb.F90 svdvar.F90 pythag.F90 bfunct.F90 \
+parser.F90 chkstr.F90 erhand.F90 -lm
+#
+exit

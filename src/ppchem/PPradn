@@ -1,0 +1,37 @@
+#!/bin/sh
+#
+# Script to create radiation data file
+# for DNS codes SENGA2 and HAMISH
+#
+# RS Cant, 28-JUL-2023
+#
+# Runs from directory ppchem
+#
+# Argument required:
+# $1 name of the mechanism
+#
+# Data files required:
+# in subdirectory mechanisms
+# species file:    $1.spc
+#
+# Note that the reference pressure is fixed at 1.0D5 Pa
+# A different reference pressure may be set if required
+# by editing the chemistry output file
+#
+# in subdirectory radndata
+# radiation data source file:  radiation.dat
+#
+# Output files created:
+# in subdirectory output
+# radiation data file: $1.rad
+#
+# Radiation data
+cp mechanisms/$1.spc spec.spc
+./ppradn
+cp radn.rad output/$1.rad
+#
+# Cleanup
+rm spec.spc
+rm radn.rad
+#
+exit

@@ -1,0 +1,98 @@
+SUBROUTINE cresum
+
+! *****************************************************************************
+
+! CRESUM
+! ======
+
+! AUTHOR
+! ------
+! R.S.CANT  --  CAMBRIDGE UNIVERSITY ENGINEERING DEPARTMENT
+
+! CHANGE RECORD
+! -------------
+! 31-MAR-2025:  CREATED
+
+! DESCRIPTION
+! -----------
+! DNS CODE HAMISH
+! POLYNOMIAL RECONSTRUCTION IN EACH CELL
+! ADAPTIVE INTERVALS
+! SUMS THE 2ND ORDER ERROR TERM
+
+! *****************************************************************************
+
+
+! GLOBAL DATA
+! ===========
+! -----------------------------------------------------------------------------
+use data_types
+use com_hamish
+! -----------------------------------------------------------------------------
+
+
+! LOCAL DATA
+! ==========
+DOUBLE PRECISION :: ccsize,celvol
+INTEGER :: jspec,jlevel
+
+
+! BEGIN
+! =====
+
+! =============================================================================
+
+IF(irkstp == nrkstp)THEN
+        
+  jlevel = nlevel(icell)
+  ccsize = hcsize(jlevel)
+  celvol = ccsize*ovxphr
+  IF(ndims >= 2)celvol = celvol*ccsize*ovyphr
+  IF(ndims == 3)celvol = celvol*ccsize*ovzphr
+!  celvol = one
+
+!! POLYNOMIAL ERROR TERMS
+!! ----------------------
+!! VOLUME AVERAGE ERROR
+!  pcsumd = pcsumd + (pcoefd(2) + pcoefd(6) + pcoefd(13))*celvol
+!  pcsumu(1) = pcsumu(1) + (pcoefu(2,1) + pcoefu(6,1) + pcoefu(13,1))*celvol
+!  pcsumu(2) = pcsumu(2) + (pcoefu(2,2) + pcoefu(6,2) + pcoefu(13,2))*celvol
+!  pcsumu(3) = pcsumu(3) + (pcoefu(2,3) + pcoefu(6,3) + pcoefu(13,3))*celvol
+!  pcsume = pcsume + (pcoefe(2) + pcoefe(6) + pcoefe(13))*celvol
+!  DO jspec = 1, nspec
+!    pcsumy(jspec) = pcsumy(jspec) +(pcoefy(2,jspec)  &
+!                                  + pcoefy(6,jspec)  &
+!                                  + pcoefy(13,jspec))*celvol
+!  END DO
+
+! POLYNOMIAL ERROR TERMS
+! ----------------------
+! VOLUME AVERAGE ERROR SQUARED
+  pcsqrd = pcsqrd +(pcoefd(2)*pcoefd(2)  &
+                  + pcoefd(6)*pcoefd(6)  &
+                  + pcoefd(13)*pcoefd(13))*celvol
+  pcsqru(1) = pcsqru(1) +(pcoefu(2,1)*pcoefu(2,1)  &
+                        + pcoefu(6,1)*pcoefu(6,1)  &
+                        + pcoefu(13,1)*pcoefu(13,1))*celvol
+  pcsqru(2) = pcsqru(2) +(pcoefu(2,2)*pcoefu(2,2)  &
+                        + pcoefu(6,2)*pcoefu(6,2)  &
+                        + pcoefu(13,2)*pcoefu(13,2))*celvol
+  pcsqru(3) = pcsqru(3) +(pcoefu(2,3)*pcoefu(2,3)  &
+                        + pcoefu(6,3)*pcoefu(6,3)  &
+                        + pcoefu(13,3)*pcoefu(13,3))*celvol
+  pcsqre = pcsqre +(pcoefe(2)*pcoefe(2)  &
+                  + pcoefe(6)*pcoefe(6)  &
+                  + pcoefe(13)*pcoefe(13))*celvol
+  DO jspec = 1, nspec
+    pcsqry(jspec) = pcsqry(jspec) +(pcoefy(2,jspec)*pcoefy(2,jspec)  &
+                                  + pcoefy(6,jspec)*pcoefy(6,jspec)  &
+                                  + pcoefy(13,jspec)*pcoefy(13,jspec))*celvol
+  END DO
+
+END IF
+
+! =============================================================================
+
+
+RETURN
+END SUBROUTINE cresum

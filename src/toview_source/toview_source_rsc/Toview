@@ -1,0 +1,11 @@
+#!/bin/sh
+#
+# script to run toview
+#
+#
+rm pview*.pvtu
+rm view*.vtu
+#
+./toview
+#
+exit

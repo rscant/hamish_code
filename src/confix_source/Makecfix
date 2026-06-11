@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make confix
+#
+# F90 version using mpifort
+#
+mpifort -o confix -O3 -fimplicit-none -Wall confix.F90
+#
+exit

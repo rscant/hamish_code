@@ -1,0 +1,78 @@
+#!/bin/sh
+#
+# Script to create chemistry, diffusion and radiation data files
+# for DNS codes SENGA2 and HAMISH
+#
+# RS Cant, 28-JUL-2023
+#
+# Runs from directory ppchem
+#
+# Argument required:
+# $1 name of the mechanism
+#
+# Data files required:
+# in subdirectory mechanisms
+# species file:    $1.spc
+# mechanism file:  $1.mec
+#
+# Note that the reference pressure is fixed at 1.0D5 Pa
+# A different reference pressure may be set if required
+# by editing the chemistry output file
+#
+# in subdirectory thermodata
+# thermodynamic data source file:  thermochem.dat
+#
+# in subdirectory diffdata
+# diffusion data source files:  collision.dat
+#                               diffusion.dat
+#
+# in subdirectory radndata
+# radiation data source file:  radiation.dat
+#
+# Output files created:
+# in subdirectory output
+# thermo data file:    $1.thr
+# chemistry data file: $1.chm
+# diffusion data file: $1.dif
+# radiation data file: $1.rad
+#
+# Thermodynamic data
+cp mechanisms/$1.spc spec.spc
+./ppthrm
+cp thrm.thr output/$1.thr
+#
+# Chemistry data
+cp mechanisms/$1.mec mech.mec
+cp output/$1.thr thrm.thr
+./ppchem
+cp chem.chm output/$1.chm
+#
+# Chemistry data with thermodynamic data refitted
+./pphfit
+cp chhfit.chm output/$1hfit.chm
+#
+# Diffusion data
+cp mechanisms/$1.spc spec.spc
+./ppdiff
+cp diff.dif output/$1.dif
+#
+# Diffusion data refitted
+./ppdfit
+cp diffit.dif output/$1dfit.dif
+#
+# Radiation data
+cp mechanisms/$1.spc spec.spc
+./ppradn
+cp radn.rad output/$1.rad
+#
+# Cleanup
+rm spec.spc
+rm mech.mec
+rm thrm.thr
+rm chem.chm
+rm diff.dif
+rm diffit.dif
+rm chhfit.chm
+rm radn.rad
+#
+exit

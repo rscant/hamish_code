@@ -1,0 +1,34 @@
+#
+# gnuplot command file for plotting flames
+#
+#
+#
+#set xrange [0:1.0E-2]
+#set yrange [-1.0:1.0]
+set style data lines
+#
+plot "dens000000.res"
+pause 10
+#
+plot "uvel000000.res"
+pause 10
+#
+plot "ener000000.res"
+pause 10
+#
+plot "pres000000.res"
+pause 10
+#
+plot "temp000000.res"
+pause 10
+#
+plot "yf01000000.res"
+pause 10
+#
+plot "yf02000000.res"
+pause 10
+#
+plot "levl000000.res"
+pause 10
+#
+exit

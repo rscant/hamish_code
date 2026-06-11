@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+#  Makes a library of the octree manipulation routines
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -fimplicit-none -Wall -c data_types.F90
+mpifort -O3 -fimplicit-none -Wall -c com_octlib.F90
+mpifort -O3 -fimplicit-none -Wall -c ocinit.F90
+mpifort -O3 -fimplicit-none -Wall -c ocfind.F90
+mpifort -O3 -fimplicit-none -Wall -c octadd.F90
+mpifort -O3 -fimplicit-none -Wall -c octadl.F90
+mpifort -O3 -fimplicit-none -Wall -c ocleaf.F90
+mpifort -O3 -fimplicit-none -Wall -c ocsatt.F90
+mpifort -O3 -fimplicit-none -Wall -c ocrein.F90
+mpifort -O3 -fimplicit-none -Wall -c octurn.F90
+mpifort -O3 -fimplicit-none -Wall -c octwig.F90
+mpifort -O3 -fimplicit-none -Wall -c ocrite.F90
+#
+ar rcsv octlib.a \
+        ocinit.o \
+        ocfind.o \
+        octadd.o \
+        octadl.o \
+        ocleaf.o \
+        ocsatt.o \
+        ocrein.o \
+        octurn.o \
+        octwig.o \
+        ocrite.o
+#
+rm *.o
+#
+exit

@@ -1,0 +1,151 @@
+README file for PPCHEM v2.0
+---------------------------
+Original code author: Stewart Cant, Cambridge University Engineering Department
+
+PPCHEM is the generic name for a set of pre-processing codes that handle the 
+thermochemical and transport data for SENGA2 and HAMISH.
+
+The codes are:
+ppchem: chemical reaction mechanism and species information
+ppthrm: thermochemical data
+ppdiff: molecular transport data
+ppradn: thermal radiation data
+pphfit: refits the thermochemical polynomials
+ppdfit: refits the molecular diffusion polynomials
+ppchkn: reads input data in CHEMKIN format
+ppduck: reads molecular transport data in CHEMKIN format
+
+Scripts are provided to help run the codes.
+-------
+The scripts are:
+PPchem: runs the codes required to produce chemistry, transport and radiation 
+        data files using SENGA2 format input files
+
+PPchkn: runs the codes required to produce the chemistry data file
+        using CHEMKIN format input files 
+PPduck: runs the codes required to produce the transport data file
+        using CHEMKIN format input files 
+PPradn: runs the code required to produce the radiation data file
+        when CHEMKIN format input files have been used 
+
+The data files produced are ready to be used as input to SENGA2 and HAMISH
+
+-------------------------------------------------------------------------------
+
+PPchem
+------
+Runs from directory ppchem, with command:
+./PPchem mech_name
+where mech_name is the name of the mechanism, e.g lietal04_H2_21
+
+Runs (in order):
+ppthrm, ppchem, pphfit, ppdiff, ppdfit, ppradn
+
+Data files required in SENGA2 format:
+species file:    mechanisms/mech_name.spc
+mechanism file:  mechanisms/mech_name.mec
+
+Database files required:
+thermodynamic data source file:  thermodata/thermochem.dat
+diffusion data source file:      diffdata/diffusion.dat
+collision data source file:      diffdata/collision.dat
+radiation data source file:      radndata/radiation.dat
+
+Output files created:
+thermo output file:    output/mech_name.thr
+chemistry output file: output/mech_name.chm
+diffusion output file: output/mech_name.dif
+radiation output file: output/mech_name.rad
+
+Note that the reference pressure is fixed at 1.0D5 Pa
+A different reference pressure may be set if required
+by editing the chemistry output file
+
+-------------------------------------------------------------------------------
+
+PPchkn
+------
+Runs from directory ppchem, with command:
+./PPchkn mech_name
+where mech_name is the name of the mechanism, e.g lietal04_H2_21
+
+Runs:
+ppchkn, pphfit
+
+Data files required in CHEMKIN format:
+mechanism file:       chkndata/mech_name.chk
+thermochemical file:  chkndata/mech_name.cth (optional)
+This file is required unless all thermochemical data is provided
+in the mechanism file
+
+Output files created:
+species file:               mechanisms/mech_name_chkn.spc
+mechanism file:             mechanisms/mech_name_chkn.mec
+thermochemical output file: output/mech_name_chkn.thr
+chemistry output file:      output/mech_name_chkn.chm
+report file:                output/mech_name_chkn.rpt
+
+Note that the reference pressure is fixed at 1.0D5 Pa
+A different reference pressure may be set if required
+by editing the chemistry and thermo output files
+
+Note that all species Lewis numbers are set to unity by default
+Different Lewis numbers may be specified by editing the species output file
+
+-------------------------------------------------------------------------------
+
+PPduck
+------
+Runs from directory ppchem, with command:
+./PPduck mech_name
+where mech_name is the name of the mechanism, e.g lietal04_H2_21
+
+Runs:
+ppduck, ppdfit
+
+Data files required:
+transport data file in CHEMKIN format:  chkndata/mech_name.trn (optional)
+This file is required unless all transport data is provided
+in the diffusion data source file
+species file in SENGA2 format:          output/mech_name_chkn.spc
+thermo data file in SENGA2 format:      output/mech_name_chkn.thr
+diffusion data source file:             diffdata/diffusion.dat
+collision data source file:             diffdata/collision.dat
+
+Output files created:
+diffusion output file:                  output/mech_name_chkn.dif
+
+Note that the default reference pressure is fixed at 1.0D5 Pa
+A different reference pressure may be set if required
+by editing the thermo input file
+
+-------------------------------------------------------------------------------
+
+PPradn
+------
+Runs from directory ppchem, with command:
+./PPradn mech_name
+where mech_name is the name of the mechanism, e.g lietal04_H2_21
+
+Runs:
+ppradn
+
+Data files required:
+species file:                mechanisms/mech_name.spc
+radiation data source file:  radndata/radiation.dat
+
+Output files created:
+radiation data file:         output/mech_name.rad
+
+Note that the reference pressure is fixed at 1.0D5 Pa
+A different reference pressure may be set if required
+by editing the chemistry output file
+
+-------------------------------------------------------------------------------
+
+Documentation
+-------------
+The HAMISH User Guide is stored in the subdirectory docs in the file
+hamuser.pdf
+
+End of file

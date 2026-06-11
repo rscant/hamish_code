@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+#
+#
+#
+gfortran -O3 -Wall -fcheck=all -o ppchkn \
+data_types.F90 com_chemin.F90 com_ppchkn.F90 \
+ppchkn.F90 ppelem.F90 ppspec.F90 ppthrm.F90 ppmech.F90 \
+ppelin.F90 ppspin.F90 ppthin.F90 ppreac.F90 \
+ppconv.F90 ppconu.F90 ppunir.F90 ppunit.F90 \
+inlist.F90 listem.F90 \
+fcheck.F90 outspc.F90 outmec.F90 outthr.F90 outchm.F90 \
+parelm.F90 parspc.F90 parthr.F90 parmec.F90 pareac.F90 paruni.F90 \
+elfind.F90 elmchk.F90 elinit.F90 \
+pp3bdy.F90 ppauxd.F90 \
+allcap.F90 chkstr.F90 \
+erhand.F90 erline.F90 -lm
+#
+exit

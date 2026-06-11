@@ -1,0 +1,10 @@
+#!/bin/sh
+#
+#  script to make ppthrm
+#
+#  F90 version using mpifort
+#
+mpifort -O3 -Wall -o ppthrm \
+ppthrm.F90 parser.F90 chkstr.F90 erhand.F90 -lm
+#
+exit

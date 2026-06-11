@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# script to make hamorf
+#
+# F90 version using mpifort
+#
+mpifort -o hamorf -O3 -fimplicit-none -Wall hamorf.F90 ../mcmlib/mcmlib.a
+#
+exit

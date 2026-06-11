@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+#
+#
+#
+rm rept.res
+rm stat.res
+rm time.res
+rm reso*.res
+#
+rm dens*.res
+rm uvel*.res
+rm vvel*.res
+rm wvel*.res
+rm mass*.res
+rm ener*.res
+rm enth*.res
+rm pres*.res
+rm temp*.res
+rm levl*.res
+rm yf*.res
+#
+ulimit -S -s unlimited
+#
+time mpirun -c $1 hamish
+#
+exit

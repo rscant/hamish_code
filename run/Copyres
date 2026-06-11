@@ -1,0 +1,30 @@
+#!/bin/sh
+#
+#
+#
+#
+cp rept.res $1
+cp stat.res $1
+cp time.res $1
+cp reso*.res $1
+#
+cp dens*.res $1
+cp uvel*.res $1
+cp ener*.res $1
+cp pres*.res $1
+cp temp*.res $1
+cp yf*.res $1
+#
+cp ../src/com_hamish.F90 $1
+#
+cp hamish.res $1
+#
+cp cont.dat $1
+cp chem.dat $1
+cp diff.dat $1
+cp radn.dat $1
+#
+cp dmpi*0.dat $1
+cp dmpi*1.dat $1
+#
+exit
